@@ -1,0 +1,16 @@
+id: RULE-003
+source_standard: IEEE 446
+edition: edition to be confirmed
+clause: clause to be verified
+condition: >
+  The rated autonomy time of the standby or backup power system is less than
+  the ride-through time the client required for the critical load, as
+  captured during intake.
+severity: warning
+message: >
+  The selected generator or energy storage system does not provide enough
+  autonomy to cover the ride-through time required for this critical load.
+fix: >
+  Increase the storage capacity or the generator fuel autonomy, or reduce
+  the scope of the load classified as critical. Recheck the autonomy
+  calculation after making the change.

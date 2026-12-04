@@ -1,0 +1,8 @@
+id: RULE-001
+source_standard: "NEC"
+edition: "edition to be confirmed"
+clause: "clause to be verified"
+condition: "The conductor's corrected (derated) ampacity, after applying the ambient temperature correction factor and the conductor-count (bundling) adjustment factor, is less than the calculated load current for the circuit."
+severity: error
+message: "The selected conductor's derated ampacity is lower than the required load current. Under these ambient temperature and conductor-count conditions, the conductor may run hotter than its insulation rating allows and could overheat."
+fix: "Select a larger conductor size, or reduce the number of current-carrying conductors grouped in the same raceway or cable, then recalculate the derated ampacity and confirm it meets or exceeds the load current."

@@ -1,0 +1,18 @@
+id: RULE-004
+source_standard: NEC
+edition: edition to be confirmed
+clause: clause to be verified
+condition: >
+  The interrupting rating of the selected circuit breaker is less than the
+  calculated available fault current at the point where the breaker is
+  installed.
+severity: error
+message: >
+  The selected breaker's interrupting rating is below the available fault
+  current at its installed location. The breaker could fail to safely
+  interrupt a fault at that point.
+fix: >
+  Select a breaker with a higher interrupting rating for that location, or
+  add series-rated or current-limiting protection upstream to reduce the
+  fault current the breaker must interrupt. After making the change,
+  recheck the protective device coordination study.

@@ -1,0 +1,14 @@
+id: RULE-002
+source_standard: NEC
+edition: edition to be confirmed
+clause: clause to be verified
+condition: >
+  The calculated voltage drop from the source to the farthest load exceeds
+  the project's configured voltage drop target.
+severity: note
+message: >
+  The calculated voltage drop exceeds the recommended target set for this
+  project. This may affect the performance of downstream equipment.
+fix: >
+  Increase the conductor size, shorten the run, or re-evaluate the source
+  location, then recheck the voltage drop calculation.
