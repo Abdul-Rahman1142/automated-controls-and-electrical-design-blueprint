@@ -1,0 +1,20 @@
+flowchart LR
+    REQ[Requirements intake]
+    LIB[(Vendor-neutral libraries)]
+    CALC[Calculation engine]
+    CHK[Rules and standards checker]
+    DOC[Document outputs]
+    VEN["Vendor layer (v2)"]
+    CODE["Code and HMI generation (v3)"]
+
+    REQ --> CALC
+    LIB --> CALC
+    LIB --> CHK
+    CALC --> CHK
+    CHK -- violations found --> CALC
+    CHK --> DOC
+    CALC -. feeds .-> VEN
+    VEN -. feeds .-> CODE
+
+    classDef future stroke-dasharray: 4 3
+    class VEN,CODE future
