@@ -56,7 +56,6 @@ selection_criteria:
 
 governing_standards:
   - "ISA-5.1, edition to be confirmed"
-  - "relevant process industry practice guidance, edition to be confirmed"
 
 failure_modes:
   - "Drift out of calibration, giving a reading that no longer matches the true process value"
