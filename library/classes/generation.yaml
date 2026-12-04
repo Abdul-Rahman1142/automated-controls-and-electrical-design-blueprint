@@ -1,0 +1,101 @@
+id: PWR-GEN
+name: "Generation"
+category: power
+
+function: >
+  Produces electrical power on site, independent of (or in addition to) a
+  utility source. Covers engine-driven and turbine-driven generator sets,
+  including standby, emergency, and prime power units, and the switching
+  equipment used to connect them to a load.
+
+ports:
+  - name: "Mechanical prime mover"
+    domain: mechanical
+    direction: input
+    description: >
+      Rotating mechanical power delivered to the generator shaft by the
+      prime mover (for example a reciprocating engine or a turbine).
+  - name: "Electrical power output"
+    domain: electrical
+    direction: output
+    description: >
+      Generated electrical power delivered to the load or to the transfer
+      switch, at the unit's rated voltage, phase count, and frequency.
+  - name: "Fuel supply"
+    domain: mechanical
+    direction: input
+    description: >
+      Fuel delivered to the prime mover (for example diesel, natural gas,
+      or another fuel type depending on the unit).
+  - name: "Control and status signal"
+    domain: signal
+    direction: bidirectional
+    description: >
+      Start, stop, and transfer commands sent to the unit, and status,
+      alarm, and metering information returned to the control system or
+      transfer switch controller.
+
+ratings:
+  - name: "Rated power output"
+    value: "varies by application, expressed as a continuous or standby rating"
+    unit: "kW or kVA"
+    limit_type: nominal
+  - name: "Rated voltage"
+    value: "varies by application"
+    unit: "V"
+    limit_type: nominal
+  - name: "Rated frequency"
+    value: "varies by application and region"
+    unit: "Hz"
+    limit_type: nominal
+  - name: "Fuel consumption rate"
+    value: "varies by unit and load level, value to be verified for a given unit"
+    unit: ""
+    limit_type: nominal
+  - name: "Transfer time (where a transfer switch is included)"
+    value: "varies by application and switch type, value to be verified for a given unit"
+    unit: "s"
+    limit_type: maximum
+
+selection_criteria:
+  - "Match the rated power output to the connected load, including starting current for any large motor loads and a reasonable margin."
+  - "Confirm the duty classification (standby, prime, or continuous) matches how the unit will actually be run."
+  - "Confirm fuel type and on-site fuel storage or supply are adequate for the expected run time."
+  - "Confirm the transfer switch type and transfer time suit the load's tolerance for an interruption, where automatic transfer is required."
+  - "Confirm the enclosure and sound attenuation suit the installation environment and any site noise limits."
+  - "Confirm the control and monitoring interface matches what the site's control system expects."
+
+governing_standards:
+  - "NFPA 110, edition to be confirmed"
+  - "NEC 2023"
+  - "IEEE 446-1995"
+
+failure_modes:
+  - "Failure to start on demand, leaving the load without backup power"
+  - "Loss of output while running, from an engine, alternator, or fuel system fault"
+  - "Transfer switch failure to transfer, leaving the load on a failed source or unable to return to normal source"
+  - "Overload trip under starting or running load"
+
+test_method: >
+  Verification is typically a load bank or load acceptance test to confirm
+  rated output can be sustained, combined with a transfer test (where a
+  transfer switch is included) to confirm start time, transfer time, and
+  retransfer behavior. Specific acceptance values and test duration are to
+  be verified for the unit, the application, and any applicable code
+  requirement for emergency or standby systems.
+
+classification:
+  iec_81346: "to be determined"
+  isa_5_1: "to be determined"
+  iec_61360: "to be determined"
+  eclass_or_etim: "to be determined"
+
+licensing_status:
+  status: proprietary
+  notes: >
+    Classification code sets such as eCl@ss and ETIM, and manufacturer
+    catalog data for specific generator sets and transfer switches, are
+    typically proprietary or subject to licensing terms. This class entry
+    paraphrases general engineering practice only and references governing
+    standards by name and edition only, without reproducing any vendor
+    catalog or standard text.

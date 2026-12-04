@@ -1,0 +1,68 @@
+id: CTL-NET
+name: "Networks"
+category: controls
+function: >
+  Carries signal and data between controllers, I/O, HMI units, and other
+  control system devices. Covers industrial network infrastructure such as
+  switches, cabling, and protocol gateways.
+ports:
+  - name: "Device connection port"
+    domain: signal
+    direction: bidirectional
+    description: >
+      Connects a single control system device, such as a controller, I/O
+      module, or HMI, to the network. A network component such as a switch
+      typically provides several of these ports.
+  - name: "Uplink or backbone connection"
+    domain: signal
+    direction: bidirectional
+    description: >
+      Connects this network component to another switch, router, or
+      backbone segment, extending the network beyond the local group of
+      connected devices.
+ratings:
+  - name: "Supported protocol or protocols"
+    value: "device-dependent, value to be verified"
+    unit: ""
+    limit_type: nominal
+  - name: "Data rate"
+    value: "value to be verified"
+    unit: "Mbps or Gbps"
+    limit_type: nominal
+  - name: "Port count"
+    value: "value to be verified"
+    unit: "ports"
+    limit_type: minimum
+  - name: "Environmental rating"
+    value: "value to be verified"
+    unit: ""
+    limit_type: nominal
+selection_criteria:
+  - "Confirm protocol compatibility across all connected devices."
+  - "Confirm port count covers current and near-term future devices."
+  - "Confirm data rate meets the application's update-rate requirement."
+  - "Confirm environmental rating and cable type suit the installation, for example an electrically noisy environment."
+governing_standards:
+  - "IEC 61158 series (industrial communication networks), edition to be confirmed"
+  - "IEC 61784 series (industrial communication network profiles), edition to be confirmed"
+failure_modes:
+  - "Link failure, such as cable damage, connector failure, or port failure."
+  - "Protocol or addressing conflict between devices on the network."
+  - "Electromagnetic interference causing data errors or dropped packets."
+test_method: >
+  Verify the installed network with a commissioning test that checks cable
+  and connector continuity, confirms correct device addressing, and
+  exercises the network under its expected data loading, generally before
+  connecting production control devices.
+classification:
+  iec_81346: "to be determined"
+  isa_5_1: "to be determined"
+  iec_61360: "to be determined"
+  eclass_or_etim: "to be determined"
+licensing_status:
+  status: unknown
+  notes: >
+    The licensing status of the relevant classification standards is not
+    confirmed. Hardware catalog data for network components, such as
+    switches, gateways, and cabling, is treated as proprietary to the
+    respective manufacturers.

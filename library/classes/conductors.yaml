@@ -1,0 +1,81 @@
+id: PWR-COND
+name: "Conductors"
+category: power
+
+function: >
+  Carries electrical current between distribution equipment, protection
+  devices, and loads. Covers insulated cable and busway used as the
+  conducting path in a power distribution system.
+
+ports:
+  - name: "Upstream termination"
+    domain: electrical
+    direction: bidirectional
+    description: >
+      Connection point at the end of the conductor run nearest the source,
+      typically a distribution panel, switchboard, or protective device.
+      Described as bidirectional because the actual direction of current
+      flow depends on system operating condition (for example normal feed
+      versus a fault or backfeed condition).
+  - name: "Downstream termination"
+    domain: electrical
+    direction: bidirectional
+    description: >
+      Connection point at the opposite end of the conductor run, typically
+      a load, a downstream panel, or another protective device. Described
+      as bidirectional for the same reason as the upstream termination.
+
+ratings:
+  - name: "Ampacity"
+    value: "per NEC ampacity table, value to be verified for the specific installation conditions"
+    unit: "A"
+    limit_type: maximum
+  - name: "Voltage rating"
+    value: "varies by conductor insulation type and application"
+    unit: "V"
+    limit_type: minimum
+  - name: "Insulation temperature rating"
+    value: "varies by insulation type, commonly a qualitative range such as 60, 75, or 90 degrees C class, value to be verified for the specific product"
+    unit: "deg C"
+    limit_type: nominal
+  - name: "Conductor material"
+    value: "copper or aluminum"
+    unit: ""
+    limit_type: nominal
+
+selection_criteria:
+  - "Size the conductor to the calculated load current using the applicable NEC ampacity tables, with correction and derating factors applied for ambient temperature, conduit fill, and grouping."
+  - "Confirm the conductor voltage rating exceeds the system voltage at the point of use."
+  - "Confirm the insulation type suits the installation environment, including wet locations, elevated ambient temperature, and exposure to chemicals or sunlight where applicable."
+  - "Confirm the voltage drop over the conductor run stays within the project's target for that circuit."
+  - "Confirm the conductor termination and lug ratings are compatible with the selected conductor material and size."
+
+governing_standards:
+  - "NEC 2023"
+  - "IEEE 835, edition to be confirmed"
+
+failure_modes:
+  - "Insulation breakdown from sustained overheating or overload"
+  - "Mechanical damage to the conductor or its insulation during installation or service"
+  - "Moisture ingress at terminations or along the conductor run, leading to insulation degradation or corrosion"
+
+test_method: >
+  Conductors are typically verified with an insulation resistance test
+  between conductors and to ground, and a continuity test to confirm the
+  conductor is intact end to end and correctly terminated, with acceptance
+  values to be verified for the specific installation and test equipment
+  used.
+
+classification:
+  iec_81346: "to be determined"
+  isa_5_1: "to be determined"
+  iec_61360: "to be determined"
+  eclass_or_etim: "to be determined"
+
+licensing_status:
+  status: proprietary
+  notes: >
+    NEC ampacity tables are copyrighted and paywalled content. This class
+    entry stores only paraphrased selection logic that references the
+    existence of those tables, and does not reproduce any table contents,
+    clause numbers, or specific numeric limits from the standard.

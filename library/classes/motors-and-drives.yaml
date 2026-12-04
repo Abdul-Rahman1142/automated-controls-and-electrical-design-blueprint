@@ -1,0 +1,97 @@
+id: PWR-MOT
+name: "Motors and Drives"
+category: power
+
+function: >
+  Converts electrical power to mechanical motion (motors) and controls that
+  conversion (drives, such as variable frequency drives). Covers the motor
+  itself and, where present, the power electronics that regulate its speed
+  or torque.
+
+ports:
+  - name: "Electrical power input"
+    domain: electrical
+    direction: input
+    description: >
+      Main electrical supply to the motor or to the drive feeding the motor.
+      Voltage, phase count, and frequency depend on the specific unit.
+  - name: "Mechanical shaft output"
+    domain: mechanical
+    direction: output
+    description: >
+      Rotating shaft that delivers mechanical power to the driven load,
+      such as a pump, fan, or conveyor.
+  - name: "Speed or torque command"
+    domain: signal
+    direction: input
+    description: >
+      Control signal or network command that sets the desired speed or
+      torque, applicable when a drive is present.
+  - name: "Status and feedback signal"
+    domain: signal
+    direction: output
+    description: >
+      Status, fault, and feedback information (for example running, fault,
+      actual speed) returned to the control system.
+
+ratings:
+  - name: "Rated power"
+    value: "varies by application, expressed in horsepower or kW"
+    unit: "hp or kW"
+    limit_type: nominal
+  - name: "Rated voltage"
+    value: "varies by application"
+    unit: "V"
+    limit_type: nominal
+  - name: "Rated speed"
+    value: "varies by application"
+    unit: "RPM"
+    limit_type: nominal
+  - name: "Service factor"
+    value: "typically at or slightly above 1.0, value to be verified for a given unit"
+    unit: ""
+    limit_type: minimum
+  - name: "Locked-rotor (starting) current"
+    value: "a multiple of rated current, value to be verified for a given unit"
+    unit: "A"
+    limit_type: maximum
+
+selection_criteria:
+  - "Match the rated power of the motor to the mechanical load, including an appropriate service factor margin."
+  - "Confirm the starting method suits the available fault current capacity and any voltage drop limits on the supply."
+  - "Confirm the drive rating matches the motor nameplate and the intended duty (constant torque versus variable torque)."
+  - "Confirm the motor and drive enclosure rating suits the installation environment (for example exposure to moisture, dust, or corrosive conditions)."
+  - "Confirm the control and feedback interface matches what the control system expects (for example discrete start and stop versus a network command)."
+
+governing_standards:
+  - "NEMA MG 1, edition to be confirmed"
+  - "NEC 2023"
+
+failure_modes:
+  - "Winding insulation failure, leading to loss of the motor"
+  - "Bearing failure, leading to excess vibration or mechanical seizure"
+  - "Drive overcurrent trip, stopping the motor"
+  - "Loss of speed or torque control from the drive"
+
+test_method: >
+  Motors are typically verified with a no-load test to confirm free rotation
+  and baseline current draw, followed by a load test to confirm performance
+  under the intended duty, with method and acceptance values to be verified
+  for the specific unit and application. Where a drive is present, a
+  commissioning test is also performed to confirm parameter setup, direction
+  of rotation, feedback wiring, and fault response before continuous operation.
+
+classification:
+  iec_81346: "to be determined"
+  isa_5_1: "to be determined"
+  iec_61360: "to be determined"
+  eclass_or_etim: "to be determined"
+
+licensing_status:
+  status: proprietary
+  notes: >
+    Classification code sets such as eCl@ss and ETIM, and manufacturer
+    catalog data for specific motors and drives, are typically proprietary
+    or subject to licensing terms. This class entry paraphrases general
+    engineering practice only and does not reproduce any vendor catalog
+    or standard text.

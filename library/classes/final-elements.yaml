@@ -1,0 +1,82 @@
+id: CTL-FE
+name: "Final Elements"
+category: controls
+function: >
+  A final element is the device that physically acts on the process in
+  response to a command from a controller. This class covers control
+  valves, actuators, and dampers.
+ports:
+  - name: process connection
+    domain: mechanical
+    direction: output
+    description: >
+      Physical connection between the final element and the pipe, duct,
+      or process equipment it acts on (for example a valve body
+      connection or a damper shaft coupling).
+  - name: control signal input
+    domain: signal
+    direction: input
+    description: >
+      Command signal received from the controller that sets the
+      desired valve, damper, or actuator position.
+  - name: position feedback output
+    domain: signal
+    direction: output
+    description: >
+      Signal sent back to the controller showing actual position.
+      Present only on final elements fitted with a positioner or a
+      separate position transmitter.
+ratings:
+  - name: flow coefficient or capacity rating
+    value: value to be verified
+    unit: ""
+    limit_type: nominal
+  - name: pressure rating
+    value: value to be verified
+    unit: ""
+    limit_type: maximum
+  - name: temperature rating
+    value: value to be verified
+    unit: ""
+    limit_type: range
+  - name: actuator stroke time
+    value: value to be verified
+    unit: s
+    limit_type: maximum
+  - name: fail-safe position
+    value: fail-open, fail-closed, or fail-last (qualitative, selected by process safety requirement)
+    unit: ""
+    limit_type: nominal
+selection_criteria:
+  - size the valve or actuator capacity to the calculated process flow or force requirement
+  - confirm the fail-safe position matches the process safety requirement
+  - confirm wetted and body materials suit the process fluid
+  - confirm actuator speed meets the process response requirement
+governing_standards:
+  - "ISA-5.1, edition to be confirmed"
+  - "ISA-75 series (control valve sizing), edition to be confirmed"
+failure_modes:
+  - actuator failure to stroke (loss of motive force, mechanical binding, or linkage failure)
+  - positioner drift (feedback or calibration drift leading to position error)
+  - seat leakage (loss of shutoff tightness in the closed position)
+test_method: >
+  Final elements are typically checked with a stroke test, which drives the
+  element between its end positions and records travel and response time,
+  and a seat leak test, which checks closure tightness against the process
+  fluid or an approved test medium. Acceptance values for stroke time and
+  allowable leakage are project specific and should be confirmed against
+  the applicable specification (value to be verified).
+classification:
+  iec_81346: to be determined
+  isa_5_1: to be determined
+  iec_61360: to be determined
+  eclass_or_etim: to be determined
+licensing_status:
+  status: proprietary
+  notes: >
+    The classification standards referenced here (ISA-5.1, ISA-75 series)
+    are published documents that must be purchased or licensed from their
+    issuing bodies. Catalog-level classification schemes such as eCl@ss
+    and ETIM are controlled by their own licensing terms. Specific valve
+    and actuator sizing and performance data are proprietary to each
+    manufacturer's catalog and are not reproduced here.

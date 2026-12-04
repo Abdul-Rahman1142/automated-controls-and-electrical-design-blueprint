@@ -1,0 +1,89 @@
+id: PWR-STOR
+name: "Storage and UPS"
+category: power
+
+function: >
+  Stores electrical energy and provides ride-through or backup power during a
+  utility interruption. Covers batteries and uninterruptible power supply
+  (UPS) systems used to keep a load energized for a limited time after the
+  normal source is lost or out of tolerance.
+
+ports:
+  - name: "Electrical input (charging)"
+    domain: electrical
+    direction: input
+    description: >
+      Electrical power delivered from the utility or another upstream source
+      to charge the stored-energy device and, in a UPS, to supply the load
+      directly when the normal source is within tolerance.
+  - name: "Electrical output (discharge)"
+    domain: electrical
+    direction: output
+    description: >
+      Stored electrical power delivered to the connected load during a
+      utility interruption, or during a transfer or ride-through event.
+  - name: "Control and status signal"
+    domain: signal
+    direction: bidirectional
+    description: >
+      Status of charge, state of health, alarm, and mode information
+      reported to the control system or building management system, and
+      commands such as test-initiate or shutdown-inhibit sent to the unit.
+
+ratings:
+  - name: "Rated capacity"
+    value: "varies by application and chemistry, value to be verified for a given unit"
+    unit: "Ah or kWh"
+    limit_type: nominal
+  - name: "Rated output power"
+    value: "varies by application"
+    unit: "kW or kVA"
+    limit_type: nominal
+  - name: "Autonomy time"
+    value: "varies by application and connected load, value to be verified for a given unit"
+    unit: "min"
+    limit_type: minimum
+  - name: "Rated voltage"
+    value: "varies by application"
+    unit: "V"
+    limit_type: nominal
+
+selection_criteria:
+  - "Size the autonomy time to cover the required ride-through or transfer time for the load it supports."
+  - "Confirm the rated output power covers the connected critical load, including any inrush or starting current."
+  - "Confirm the charging system is compatible with the storage device's chemistry and charge profile."
+  - "Confirm the environmental rating is adequate for the installation, since temperature affects battery life and capacity."
+  - "Confirm the control and monitoring interface matches what the site's control system or building management system expects."
+
+governing_standards:
+  - "IEEE 446-1995, edition to be confirmed"
+  - "NEC 2023"
+
+failure_modes:
+  - "Cell or battery degradation over the life of the unit, reducing available capacity"
+  - "Loss of autonomy below the rated time, leaving the load without backup power for the expected duration"
+  - "Charger failure, preventing the storage device from reaching or holding full charge"
+  - "Failure to transfer or discharge on demand when the normal source is lost"
+
+test_method: >
+  Verification is typically a load bank discharge test, in which the stored
+  energy device or UPS is loaded to a defined level and discharged to confirm
+  it sustains rated output for the expected autonomy time. Specific
+  acceptance values, discharge rate, and test duration are to be verified for
+  the unit, the application, and any applicable code requirement.
+
+classification:
+  iec_81346: "to be determined"
+  isa_5_1: "to be determined"
+  iec_61360: "to be determined"
+  eclass_or_etim: "to be determined"
+
+licensing_status:
+  status: proprietary
+  notes: >
+    Classification code sets such as eCl@ss and ETIM, and manufacturer
+    catalog data for specific batteries and UPS units, are typically
+    proprietary or subject to licensing terms. This class entry paraphrases
+    general engineering practice only and references governing standards by
+    name and edition only, without reproducing any vendor catalog or
+    standard text.

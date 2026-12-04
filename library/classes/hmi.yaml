@@ -1,0 +1,91 @@
+id: CTL-HMI
+name: "HMI"
+category: controls
+
+function: >
+  Presents process status and controls to a human operator. Covers
+  human-machine interface panels and software, including the display,
+  operator input, and the communication link back to the controller.
+
+ports:
+  - name: "Controller communication interface"
+    domain: signal
+    direction: bidirectional
+    description: >
+      Network or serial link to the controller, used to read process data
+      and tags and to send operator commands and setpoints.
+  - name: "Operator input"
+    domain: signal
+    direction: input
+    description: >
+      Touchscreen, physical keys, or other input method used by the
+      operator to navigate screens and enter commands or values.
+  - name: "Display output"
+    domain: signal
+    direction: output
+    description: >
+      Visual presentation of process status, alarms, and navigation to the
+      operator.
+  - name: "Electrical power input"
+    domain: electrical
+    direction: input
+    description: >
+      Supply power to the HMI panel or the computer running the HMI
+      software.
+
+ratings:
+  - name: "Display size"
+    value: "varies by model, expressed as a screen diagonal dimension"
+    unit: "in"
+    limit_type: nominal
+  - name: "Supported communication protocols"
+    value: "varies by model and vendor, value to be verified for a given unit"
+    unit: ""
+    limit_type: nominal
+  - name: "Tag or screen capacity"
+    value: "varies by model, qualitative range from limited to effectively unlimited depending on license tier"
+    unit: ""
+    limit_type: range
+  - name: "Environmental rating"
+    value: "varies by model, typically expressed as an enclosure rating, value to be verified for a given unit"
+    unit: ""
+    limit_type: minimum
+
+selection_criteria:
+  - "Confirm communication protocol compatibility with the selected controller."
+  - "Confirm display size and resolution suit the operator's viewing distance and the amount of content shown."
+  - "Confirm the environmental rating suits the installation location, such as exposure to moisture, dust, or washdown."
+  - "Confirm tag or screen capacity covers the application's I/O list and expected future growth."
+  - "Confirm the software license and support terms suit the long-term maintenance plan for the project."
+
+governing_standards:
+  - "ISA-101, edition to be confirmed"
+  - "NEC 2023"
+
+failure_modes:
+  - "Display failure, leaving the operator without visual feedback"
+  - "Communication loss with the controller, leaving displayed data stale or unavailable"
+  - "Touch input failure, preventing the operator from issuing commands"
+  - "Power loss to the HMI, taking the interface offline while the process continues running"
+
+test_method: >
+  Verification is typically a functional, screen-by-screen check against
+  the project's I/O map, confirming that each displayed value, command, and
+  alarm matches the correct controller tag and responds correctly to
+  operator action. Communication recovery after a link loss and the
+  behavior of critical commands are also checked as part of this process.
+
+classification:
+  iec_81346: "to be determined"
+  isa_5_1: "to be determined"
+  iec_61360: "to be determined"
+  eclass_or_etim: "to be determined"
+
+licensing_status:
+  status: proprietary
+  notes: >
+    HMI runtime and configuration software is typically proprietary vendor
+    software, licensed per project, per tag count, or per runtime instance
+    depending on the vendor. This class entry paraphrases general
+    engineering practice only and does not reproduce any vendor manual or
+    standard text.

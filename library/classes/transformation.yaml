@@ -1,0 +1,91 @@
+id: PWR-XFMR
+name: "Transformation"
+category: power
+
+function: >
+  Converts electrical power between voltage levels in a distribution system
+  (step-up or step-down), using electromagnetic induction between separate
+  windings. Covers power and distribution transformers used to connect one
+  voltage level to another within a facility or between a utility source
+  and a facility.
+
+ports:
+  - name: "Primary electrical input"
+    domain: electrical
+    direction: input
+    description: >
+      Incoming electrical connection on the higher or source-side voltage
+      winding.
+  - name: "Secondary electrical output"
+    domain: electrical
+    direction: output
+    description: >
+      Outgoing electrical connection on the lower or load-side voltage
+      winding, feeding downstream distribution or equipment.
+  - name: "Grounding and neutral connection"
+    domain: electrical
+    direction: bidirectional
+    description: >
+      Connection to the grounding system and, where the winding
+      configuration provides one, the neutral point, used for system
+      grounding and fault return current.
+
+ratings:
+  - name: "Rated kVA"
+    value: "varies by application"
+    unit: "kVA"
+    limit_type: nominal
+  - name: "Primary voltage"
+    value: "varies by application"
+    unit: "V"
+    limit_type: nominal
+  - name: "Secondary voltage"
+    value: "varies by application"
+    unit: "V"
+    limit_type: nominal
+  - name: "Impedance"
+    value: "varies by design, value to be verified for a given unit"
+    unit: "%"
+    limit_type: nominal
+  - name: "Insulation class"
+    value: "varies by design and cooling method, value to be verified for a given unit"
+    unit: ""
+    limit_type: minimum
+
+selection_criteria:
+  - "Match the kVA rating to the calculated load, including a reasonable margin for growth."
+  - "Match the primary and secondary voltage levels to the source and the load."
+  - "Confirm the vector group or winding connection is compatible with the rest of the system, including grounding requirements."
+  - "Confirm the cooling class is appropriate for the installation environment and the expected loading."
+
+governing_standards:
+  - "IEEE C57 series, edition to be confirmed"
+  - "NEC 2023"
+
+failure_modes:
+  - "Insulation breakdown between windings or to ground"
+  - "Overheating from sustained overload or restricted cooling"
+  - "Tap changer failure, where a tap changer is fitted"
+
+test_method: >
+  Verification is typically split between a factory routine test, which
+  checks turns ratio and insulation resistance in a generic sense along
+  with other routine checks specific to the unit, and a field acceptance
+  test performed after installation to confirm the unit was not damaged in
+  transit and is correctly connected before it is energized under load.
+
+classification:
+  iec_81346: "to be determined"
+  isa_5_1: "to be determined"
+  iec_61360: "to be determined"
+  eclass_or_etim: "to be determined"
+
+licensing_status:
+  status: proprietary
+  notes: >
+    Classification code sets such as eCl@ss and ETIM, and manufacturer
+    catalog data for specific transformers, are typically proprietary or
+    subject to licensing terms. This class entry paraphrases general
+    engineering practice only and references governing standards by name
+    and edition only, without reproducing any vendor catalog or standard
+    text.

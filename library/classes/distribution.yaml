@@ -1,0 +1,84 @@
+id: PWR-DIST
+name: "Distribution"
+category: power
+
+function: >
+  Distributes electrical power from the source to downstream loads,
+  and provides switching and overcurrent protection at the distribution level.
+
+ports:
+  - name: "Incoming electrical feed"
+    domain: electrical
+    direction: input
+    description: >
+      Connection point for the upstream electrical supply that feeds this
+      distribution assembly (switchgear section, panelboard, or bus).
+  - name: "Outgoing electrical feeds"
+    domain: electrical
+    direction: output
+    description: >
+      Downstream electrical connections that carry power to loads or to
+      further distribution equipment. A given assembly may have a single
+      outgoing feed or many, depending on how the bus is divided into ways.
+  - name: "Control and signal interface"
+    domain: signal
+    direction: bidirectional
+    description: >
+      Carries breaker status, metering data, and trip or alarm indication
+      outward, and may accept remote open, close, or trip commands inward,
+      depending on the control scheme used.
+
+ratings:
+  - name: "Rated voltage"
+    value: "value to be verified"
+    unit: "V"
+    limit_type: nominal
+  - name: "Rated continuous current"
+    value: "value to be verified"
+    unit: "A"
+    limit_type: maximum
+  - name: "Short-circuit (interrupting) rating"
+    value: "value to be verified"
+    unit: "kA"
+    limit_type: minimum
+  - name: "Bus configuration"
+    value: "single bus, double bus, or main-tie-main, selected per the site one-line diagram"
+    unit: ""
+    limit_type: nominal
+
+selection_criteria:
+  - "Match the interrupting rating to the calculated available fault current at the point of application."
+  - "Match the continuous current rating to the calculated load current, with margin for growth and ambient conditions."
+  - "Confirm arc-flash energy and enclosure requirements for the installation location."
+  - "Confirm spare capacity, spare ways, or spare breaker positions for future load growth."
+
+governing_standards:
+  - "NEC, edition to be confirmed"
+  - "IEEE C37 series (switchgear), edition to be confirmed"
+
+failure_modes:
+  - "Breaker fails to trip on a fault, or fails to close on command."
+  - "Bus fault, such as a phase-to-phase or phase-to-ground fault within the distribution assembly."
+  - "Insulation failure between phases or to ground, often from aging, contamination, or moisture ingress."
+
+test_method: >
+  Factory routine testing by the equipment manufacturer before shipment, covering
+  dielectric withstand and mechanical operation of breakers and switches. Field
+  commissioning adds an insulation resistance test and a functional trip test,
+  performed on each breaker or switch before the equipment is placed in service
+  (test method described generically; refer to the manufacturer's instructions
+  for the specific unit).
+
+classification:
+  iec_81346: "to be determined"
+  isa_5_1: "to be determined"
+  iec_61360: "to be determined"
+  eclass_or_etim: "to be determined"
+
+licensing_status:
+  status: proprietary
+  notes: >
+    Manufacturer catalog data for distribution equipment is generally proprietary.
+    Classification standards referenced above (IEC 81346, eCl@ss, ETIM) carry their
+    own licensing terms; treat any specific classification code as reference only
+    until checked against a licensed copy of the relevant standard.

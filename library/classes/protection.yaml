@@ -1,0 +1,65 @@
+id: PWR-PROT
+name: "Protection"
+category: power
+function: >
+  Detects abnormal electrical conditions, such as overcurrent or ground fault,
+  and signals isolation of the affected part of the system. This class covers
+  relays and protective devices in their sensing and tripping role, as a
+  functional class distinct from the switching role carried out by
+  distribution equipment.
+ports:
+  - name: sense_input
+    domain: electrical
+    direction: input
+    description: Current or voltage sensing input used to monitor the protected circuit for abnormal conditions.
+  - name: trip_output
+    domain: signal
+    direction: output
+    description: Trip output signal sent to the associated switching device to request isolation of the affected circuit.
+ratings:
+  - name: pickup_current_setting_range
+    value: value to be verified
+    unit: A
+    limit_type: range
+  - name: time_current_curve_type
+    value: qualitative, depends on coordination study
+    unit: ""
+    limit_type: nominal
+  - name: interrupting_rating
+    value: value to be verified
+    unit: A
+    limit_type: minimum
+  - name: coordination_time_margin
+    value: value to be verified
+    unit: s
+    limit_type: minimum
+selection_criteria:
+  - Set the pickup level and time-current curve shape so this device coordinates with the devices immediately upstream and downstream of it.
+  - Confirm the interrupting rating of the device exceeds the available fault current at its point of application.
+  - Confirm the device is sensitive enough to trip reliably for the smallest fault condition it is expected to clear.
+  - Confirm the device type and sensing method match the type of fault it is meant to detect (for example overcurrent versus ground fault).
+governing_standards:
+  - "IEEE C37 series (protective relaying), edition to be confirmed"
+  - "NEC, edition to be confirmed"
+failure_modes:
+  - Failure to trip when a fault condition that should cause isolation occurs.
+  - Nuisance tripping on conditions that do not require isolation.
+  - Loss of coordination with adjacent protective devices, causing the wrong device to trip first.
+test_method: >
+  Verification is typically done with a relay test set that injects controlled
+  current or voltage signals into the sensing input and confirms the trip
+  output responds at the expected pickup level and time delay, described here
+  generically rather than tied to a specific test set model.
+classification:
+  iec_81346: to be determined
+  isa_5_1: to be determined
+  iec_61360: to be determined
+  eclass_or_etim: to be determined
+licensing_status:
+  status: proprietary
+  notes: >
+    The classification codes and catalog setting data referenced by this
+    class (vendor relay catalogs, coordination study data, and most
+    classification schemes such as eCl@ss or ETIM) are proprietary and
+    licensed by their respective owners. This file itself contains no
+    proprietary content, only generic engineering description.

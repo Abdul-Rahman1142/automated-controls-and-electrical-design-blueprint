@@ -1,0 +1,72 @@
+id: CTL-CTRL
+name: "Controllers"
+category: controls
+function: >
+  Executes control logic that reads sensor inputs and commands final elements
+  and other equipment. This class covers programmable logic controllers
+  (PLCs) and distributed control system (DCS) controllers.
+ports:
+  - name: Digital/analog signal inputs
+    domain: signal
+    direction: input
+    description: >
+      Field signals from sensors, switches, and other instrumentation wired
+      into the controller's input channels, either digital or analog.
+  - name: Digital/analog signal outputs
+    domain: signal
+    direction: output
+    description: >
+      Output channels used to command final elements (valves, drives,
+      actuators) and other connected equipment, either digital or analog.
+  - name: Network/communication interface
+    domain: signal
+    direction: bidirectional
+    description: >
+      Wired or fieldbus interface used to exchange data with other
+      controllers, HMIs, historians, and supervisory systems.
+ratings:
+  - name: I/O point count
+    value: "varies by model and I/O configuration; size to the application's I/O list"
+    unit: "points"
+    limit_type: minimum
+  - name: Scan or cycle time
+    value: "value to be verified"
+    unit: "ms"
+    limit_type: maximum
+  - name: Memory capacity
+    value: "varies by model and firmware/program allocation"
+    unit: "MB"
+    limit_type: nominal
+  - name: Supported communication protocols
+    value: "varies by model; confirm against the protocols used elsewhere in the system"
+    unit: ""
+    limit_type: nominal
+selection_criteria:
+  - Confirm the controller has sufficient I/O count and I/O type to cover the application's I/O list.
+  - Confirm the scan or cycle time meets the process's control-loop speed requirement.
+  - Confirm communication protocol compatibility with other system equipment.
+  - Confirm the controller's environmental rating matches the installation location.
+governing_standards:
+  - "IEC 61131-3 (programming languages for programmable controllers), edition to be confirmed"
+  - "IEC 61131-2 (equipment requirements and tests for programmable controllers), edition to be confirmed"
+failure_modes:
+  - CPU fault or watchdog trip
+  - I/O module failure
+  - Communication loss
+test_method: >
+  Typically verified with a factory functional test of the control logic and
+  I/O against a written test procedure, followed by a field loop check of
+  each I/O point after installation. Both checks are described generically
+  here; the specific test steps are project-specific.
+classification:
+  iec_81346: "to be determined"
+  isa_5_1: "to be determined"
+  iec_61360: "to be determined"
+  eclass_or_etim: "to be determined"
+licensing_status:
+  status: unknown
+  notes: >
+    Vendor-specific programming environments used to configure and program
+    these controllers are typically proprietary software (to be tested for
+    any specific vendor). The licensing status of the IEC 61131 series itself,
+    as applied to this classification data, is to be confirmed.

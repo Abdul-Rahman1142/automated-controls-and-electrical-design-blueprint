@@ -1,0 +1,88 @@
+id: CTL-SEN
+name: "Sensors"
+category: controls
+
+function: >
+  Measures a physical process variable, such as temperature, pressure, flow,
+  level, or position, and converts that measurement into a signal usable by
+  a controller.
+
+ports:
+  - name: "Process connection"
+    domain: mechanical
+    direction: input
+    description: >
+      Physical connection to the process, through which the sensor senses
+      the variable being measured (for example a thermowell, a pressure
+      port, or a mounting point on moving equipment).
+  - name: "Signal output"
+    domain: signal
+    direction: output
+    description: >
+      Output signal sent to the controller, representing the measured
+      value. Form depends on the sensor (for example an analog current
+      loop or a digital protocol message).
+  - name: "Power input"
+    domain: electrical
+    direction: input
+    description: >
+      Electrical power supplied to the sensor where required for its
+      internal electronics. Not all sensor types need this (some are
+      self-powered or passive).
+
+ratings:
+  - name: "Measurement range"
+    value: "varies by application and sensor type"
+    unit: ""
+    limit_type: range
+  - name: "Accuracy"
+    value: "varies by sensor type and grade, value to be verified for a given unit"
+    unit: ""
+    limit_type: nominal
+  - name: "Output signal type"
+    value: "for example 4-20 mA, 0-10 V, or a digital protocol"
+    unit: ""
+    limit_type: nominal
+  - name: "Process connection rating"
+    value: "varies by process connection type and material, value to be verified for a given unit"
+    unit: ""
+    limit_type: maximum
+
+selection_criteria:
+  - "Match the measurement range and accuracy of the sensor to what the process actually requires."
+  - "Confirm the process connection material and pressure or temperature rating suit the process fluid and conditions."
+  - "Confirm the output signal type matches the input capability of the controller that will read it."
+  - "Confirm the sensor carries a hazardous area rating if the installation location requires one."
+
+governing_standards:
+  - "ISA-5.1, edition to be confirmed"
+  - "relevant process industry practice guidance, edition to be confirmed"
+
+failure_modes:
+  - "Drift out of calibration, giving a reading that no longer matches the true process value"
+  - "Complete loss of signal, leaving the controller without a measurement"
+  - "Leak at the process connection"
+
+test_method: >
+  Sensors are typically verified with a calibration check against a
+  reference standard, comparing the sensor reading to a known value across
+  the measurement range and confirming the result falls within the
+  expected accuracy, with the specific method and acceptance values to be
+  verified for the sensor type and application.
+
+classification:
+  iec_81346: "to be determined"
+  isa_5_1: "to be determined"
+  iec_61360: "to be determined"
+  eclass_or_etim: "to be determined"
+
+licensing_status:
+  status: unknown
+  notes: >
+    The licensing status of ISA-5.1 as a classification reference is an
+    open item and is marked unknown here pending confirmation. Other
+    classification code sets, such as eCl@ss and ETIM, and manufacturer
+    catalog data for specific sensors, are typically proprietary or
+    subject to licensing terms. This class entry paraphrases general
+    engineering practice only and does not reproduce any vendor catalog
+    or standard text.
