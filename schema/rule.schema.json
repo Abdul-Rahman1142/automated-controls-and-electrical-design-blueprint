@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rule.schema.json",
+  "title": "Rule",
+  "description": "A single rule record used by the rules and standards checker. Each rule ties a condition to a cited standard clause, a severity, and guidance for fixing a violation.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for this rule.",
+      "pattern": "^RULE-[0-9]{3,}$"
+    },
+    "source_standard": {
+      "type": "string",
+      "description": "Name of the standard this rule comes from (for example \"NEC\" or \"IEEE 446\")."
+    },
+    "clause": {
+      "type": "string",
+      "description": "The specific clause, section, or table in the source standard that this rule is based on. Use the literal text \"clause to be verified\" when the exact clause has not been confirmed yet."
+    },
+    "edition": {
+      "type": "string",
+      "description": "The edition or year of the source standard (for example \"NEC 2023\"). Use the literal text \"edition to be confirmed\" when the edition has not been confirmed yet."
+    },
+    "condition": {
+      "type": "string",
+      "description": "Plain-language statement of the condition this rule checks for."
+    },
+    "severity": {
+      "type": "string",
+      "description": "How serious a violation of this rule is.",
+      "enum": ["error", "warning", "note"]
+    },
+    "message": {
+      "type": "string",
+      "description": "Plain-language message shown to the user when this rule is violated."
+    },
+    "fix": {
+      "type": "string",
+      "description": "Plain-language guidance on how to resolve a violation of this rule."
+    }
+  },
+  "required": [
+    "id",
+    "source_standard",
+    "clause",
+    "edition",
+    "condition",
+    "severity",
+    "message",
+    "fix"
+  ]
+}

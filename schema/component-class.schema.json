@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "component-class.schema.json",
+  "title": "Component Class",
+  "description": "A single vendor-neutral component class entry. One entry per class of component, never per specific product.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable identifier for this component class.",
+      "pattern": "^[A-Z]+-[A-Z]+$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name of the component class."
+    },
+    "category": {
+      "type": "string",
+      "description": "High-level grouping for this component class.",
+      "enum": ["power", "controls"]
+    },
+    "function": {
+      "type": "string",
+      "description": "Plain-language statement of what this class of component does."
+    },
+    "ports": {
+      "type": "array",
+      "description": "Connection points this component class exposes.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the port."
+          },
+          "domain": {
+            "type": "string",
+            "description": "Kind of connection the port makes.",
+            "enum": ["electrical", "signal", "mechanical"]
+          },
+          "direction": {
+            "type": "string",
+            "description": "Direction of flow through the port.",
+            "enum": ["input", "output", "bidirectional"]
+          },
+          "description": {
+            "type": "string",
+            "description": "Short explanation of the port's purpose."
+          }
+        },
+        "required": ["name", "domain", "direction"]
+      }
+    },
+    "ratings": {
+      "type": "array",
+      "description": "Rated or specified values that describe this component class. Value is kept as a string because some ratings are ranges or qualitative statements rather than single numbers.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the rating."
+          },
+          "value": {
+            "type": "string",
+            "description": "Value of the rating, as text. May be a single number, a range, or a qualitative statement."
+          },
+          "unit": {
+            "type": "string",
+            "description": "Unit for the value, if applicable."
+          },
+          "limit_type": {
+            "type": "string",
+            "description": "How the value should be read against a design requirement.",
+            "enum": ["minimum", "maximum", "nominal", "range"]
+          }
+        },
+        "required": ["name", "value", "limit_type"]
+      }
+    },
+    "selection_criteria": {
+      "type": "array",
+      "description": "Points an engineer should check when choosing a product in this component class.",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "governing_standards": {
+      "type": "array",
+      "description": "Standards that apply to this component class, named by standard name and edition only (for example \"NEC 2023\"). If the edition is not known, write \"edition to be confirmed\". Do not copy or quote standard text here.",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "failure_modes": {
+      "type": "array",
+      "description": "Ways this component class commonly fails or degrades in service.",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "test_method": {
+      "type": "string",
+      "description": "Plain-language description of how this component class is tested or verified."
+    },
+    "classification": {
+      "type": "object",
+      "description": "Cross-references into external classification schemes. Optional, and every field inside it is optional.",
+      "additionalProperties": false,
+      "properties": {
+        "iec_81346": {
+          "type": "string",
+          "description": "Reference code under IEC 81346, if known."
+        },
+        "isa_5_1": {
+          "type": "string",
+          "description": "Reference code under ISA 5.1, if known."
+        },
+        "iec_61360": {
+          "type": "string",
+          "description": "Reference code under IEC 61360, if known."
+        },
+        "eclass_or_etim": {
+          "type": "string",
+          "description": "Reference code under eCl@ss or ETIM, if known."
+        }
+      }
+    },
+    "licensing_status": {
+      "type": "object",
+      "description": "Licensing posture of this entry's content.",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Overall licensing status.",
+          "enum": ["open", "proprietary", "unknown"]
+        },
+        "notes": {
+          "type": "string",
+          "description": "Any clarifying notes on licensing status."
+        }
+      },
+      "required": ["status"]
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "category",
+    "function",
+    "ports",
+    "ratings",
+    "selection_criteria",
+    "governing_standards",
+    "failure_modes",
+    "test_method",
+    "licensing_status"
+  ]
+}

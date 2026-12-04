@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "product.schema.json",
+  "title": "Product",
+  "description": "A single vendor product record. A product maps to exactly one component class and inherits that class's port and rating shape, while adding real catalog data (manufacturer, part number, ratings values, price, availability).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "The product's unique ID."
+    },
+    "component_class_id": {
+      "type": "string",
+      "description": "Reference to a component-class id that this product belongs to (for example PWR-GEN)."
+    },
+    "manufacturer": {
+      "type": "string",
+      "description": "Name of the manufacturer of this product."
+    },
+    "part_number": {
+      "type": "string",
+      "description": "Manufacturer part number for this product."
+    },
+    "ratings": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Catalog rating values for this product. Mirrors the ratings shape defined in component-class.schema.json, but holds real values taken from the manufacturer's data sheet instead of a class-level placeholder.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the rating (for example output voltage, input current)."
+          },
+          "value": {
+            "type": "string",
+            "description": "Rating value, as a string so units and tolerances can be included as written on the data sheet."
+          },
+          "unit": {
+            "type": "string",
+            "description": "Engineering unit for the rating value (for example V, A, W)."
+          },
+          "limit_type": {
+            "type": "string",
+            "enum": [
+              "minimum",
+              "maximum",
+              "nominal",
+              "range"
+            ],
+            "description": "How the value should be read: a lower bound, an upper bound, a nominal (typical) value, or a range."
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "limit_type"
+        ]
+      }
+    },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional catalog price for this product. Omit this property when a price is not known.",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "description": "Price amount, in the given currency."
+        },
+        "currency": {
+          "type": "string",
+          "description": "Currency code for the amount (for example USD)."
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ]
+    },
+    "lead_time": {
+      "type": "string",
+      "description": "Optional lead time text for this product. The literal text 'to be verified' is a valid value when the lead time is not yet confirmed."
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "active",
+        "obsolete",
+        "unknown"
+      ],
+      "description": "Current availability status of this product from the manufacturer."
+    }
+  },
+  "required": [
+    "id",
+    "component_class_id",
+    "manufacturer",
+    "part_number",
+    "ratings",
+    "availability"
+  ]
+}

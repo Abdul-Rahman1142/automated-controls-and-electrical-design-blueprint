@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requirement.schema.json",
+  "title": "Requirement",
+  "description": "A single requirement record for the Axiom project. Each record states one load, process, site, constraint, or deliverable requirement, with enough detail for later calculations, checks, and equipment selections to trace back to it.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^REQ-[0-9]{3,}$",
+      "description": "Unique traceability ID for this requirement, in the form REQ- followed by at least three digits. Calculations, checks, and selections cite this ID to show which requirement they satisfy."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["load", "process", "site", "constraint", "deliverable"],
+      "description": "The kind of requirement this record states."
+    },
+    "description": {
+      "type": "string",
+      "description": "Plain-language statement of the requirement."
+    },
+    "value": {
+      "type": ["string", "number"],
+      "description": "The requirement's value, if it has one. Optional, since some requirements are stated only in words."
+    },
+    "unit": {
+      "type": "string",
+      "description": "The engineering unit for value, when value is present. Optional."
+    },
+    "source": {
+      "type": "string",
+      "description": "Where this requirement came from, for example a section of a client document. Optional."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "confirmed", "superseded"],
+      "description": "The current review state of this requirement."
+    }
+  },
+  "required": ["id", "category", "description", "status"]
+}
